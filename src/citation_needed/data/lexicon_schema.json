@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/citation-needed/schemas/lexicon-v1.json",
+  "title": "Bodo Lexical Commons Entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sense_id",
+    "bihung_id",
+    "raw_id",
+    "word",
+    "word_raw",
+    "headword_lang",
+    "source_code",
+    "source_name",
+    "bodo_glosses",
+    "english_glosses",
+    "roman_translit",
+    "letter_slug",
+    "sense_index",
+    "sense_count",
+    "is_homograph",
+    "apostrophe_canonicalized",
+    "license"
+  ],
+  "properties": {
+    "sense_id": { "type": "string", "minLength": 10, "maxLength": 16 },
+    "bihung_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{8}$" },
+    "raw_id": { "type": "string", "minLength": 1 },
+    "word": { "type": "string", "minLength": 1 },
+    "word_raw": { "type": "string", "minLength": 1 },
+    "headword_lang": { "type": "string", "enum": ["brx", "en"] },
+    "source_code": { "type": "string", "enum": ["d", "cs", "geo", "fa", "edu", "soc", "arc"] },
+    "source_name": {
+      "type": "string",
+      "enum": [
+        "dictionary",
+        "computer_science",
+        "geology",
+        "fundamental_administrative",
+        "education",
+        "sociology",
+        "archeology"
+      ]
+    },
+    "bodo_glosses": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "english_glosses": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "roman_translit": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "letter_slug": { "type": ["string", "null"] },
+    "sense_index": { "type": "integer", "minimum": 1 },
+    "sense_count": { "type": "integer", "minimum": 1 },
+    "is_homograph": { "type": "boolean" },
+    "apostrophe_canonicalized": { "type": "boolean" },
+    "license": { "type": "string", "const": "CC-BY-SA-4.0" }
+  }
+}

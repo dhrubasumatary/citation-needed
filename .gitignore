@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+
+# Generated datasets / large artifacts (rebuild via `citation-needed build-lexicon`)
+artifacts/
+data/processed/
+data/raw/
+*.parquet
+*.sqlite
+*.sqlite3
+*.db
+*.jsonl.zst
+
+# Evaluation outputs (keep committed baselines explicitly with `git add -f` if desired)
+eval_results/
+logs/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

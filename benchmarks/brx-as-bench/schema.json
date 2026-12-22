@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://citation-needed.dev/schemas/brx-as-bench/v0.1/item.schema.json",
+  "title": "brx-as-bench Evaluation Item",
+  "description": "Schema for Assamese (as) and Bodo (brx) evaluation items across the 6 brx-as-bench tracks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "track",
+    "source_lang",
+    "target_lang",
+    "prompt",
+    "reference",
+    "accepted_variants",
+    "status",
+    "license",
+    "notes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$",
+      "description": "Globally unique lowercase identifier for the evaluation item."
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "script_purity",
+        "roman_norm",
+        "brx_as_bridge",
+        "codemix",
+        "morphology_tone",
+        "assam_btr_qa"
+      ],
+      "description": "Evaluation track category."
+    },
+    "source_lang": {
+      "type": "string",
+      "enum": [
+        "as",
+        "as-Latn",
+        "brx",
+        "brx-Latn",
+        "en",
+        "bn",
+        "hi",
+        "as-en",
+        "brx-en",
+        "brx-as",
+        "mixed"
+      ],
+      "description": "Source language or script tag of the prompt input."
+    },
+    "target_lang": {
+      "type": "string",
+      "enum": [
+        "as",
+        "brx",
+        "en"
+      ],
+      "description": "Expected target language of the model prediction."
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Self-contained evaluation prompt presented to the model."
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Canonical reference response using clean Assamese (ৰ/ৱ) or Bodo (U+02BC ʼ) orthography."
+    },
+    "accepted_variants": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Additional acceptable surface renderings for exact/substring/chrF++ matching."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "native_verified"
+      ],
+      "description": "Verification status. Schema fixtures MUST stay 'draft' until signed off by native speakers."
+    },
+    "license": {
+      "type": "string",
+      "const": "CC-BY-4.0",
+      "description": "Dataset item license."
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Provenance, linguistic phenomenon tested, and verification caveat."
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "description": "Optional fine-grained tags."
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Optional structured metadata (e.g., source attribution, reviewer ID, verifier date)."
+    }
+  }
+}
